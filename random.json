@@ -1,0 +1,10 @@
+{
+  "titre": "Le Cercle de Sable",
+  "description": "Trace un cercle parfait dans le sable avant que la marée ne l'efface. Trois gestes par anneau, cinq marées à tenir.",
+  "emoji": "⭕",
+  "couleur": "#a16207",
+  "capacites": {
+    "progression": true,
+    "classement": { "sens": "desc", "unite": "cercles", "titre": "Cercles parfaits" }
+  }
+}

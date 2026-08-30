@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Cercle de Sable — rituel, marée et tracé</title>
+<meta name="description" content="Trace un cercle parfait dans le sable avant que la marée ne l'efface. Trois gestes par anneau, cinq marées à tenir.">
+<meta property="og:title" content="Le Cercle de Sable">
+<meta property="og:description" content="Trace un cercle parfait dans le sable avant que la marée ne l'efface. Trois gestes par anneau, cinq marées à tenir.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://random.plagnito.com/a/sand-ritual-circle/">
+<meta name="theme-color" content="#a16207">
+<link rel="canonical" href="https://random.plagnito.com/a/sand-ritual-circle/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%95%3C/text%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<style>
+  :root{--ink:#1c1917;--paper:#fef3c7;--muted:#a16207;--line:#78350f;--ac:#a16207;--gold:#f59e0b;--sand:#e7c9a9;--sand2:#d9b99b;--sea:#0ea5e9;--sea2:#0284c7}
+  *{box-sizing:border-box} html,body{height:100%}
+  body{margin:0;background:linear-gradient(180deg,#1c1917 0%,#451a03 38%,#78350f 72%,#92400e 100%);color:#fef3c7;font-family: ui-sans-system,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;overflow-x:hidden}
+  header{max-width:980px;margin:14px auto 8px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(180deg,#1c1917cc,#292524cc);border:1px solid #78350f;border-radius:16px;box-shadow:0 8px 24px #0005;backdrop-filter: blur(6px)}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .emoji{font-size:26px;filter:drop-shadow(0 2px 6px #0006)}
+  .brand h1{margin:0;font-size:17px;color:#fef3c7;white-space:nowrap}
+  .brand p{margin:0;color:#fde68a;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+  @media(max-width:680px){.brand p{display:none}.brand h1{font-size:15px}}
+  .meta{flex:1;min-width:200px;max-width:380px}
+  .meta .title{font-size:12px;color:#fcd34d;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .meta .sub{font-size:11px;color:#fde68a;margin-top:1px;min-height:13px;opacity:.9}
+  .prog{height:9px;background:#292524;border:1px solid #78350f;border-radius:999px;overflow:hidden;margin-top:7px;position:relative}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a16207,#f59e0b);transition:width .4s cubic-bezier(.22,.8,.3,1)}
+  .prog span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:#fef3c7;font-weight:800;text-shadow:0 1px 4px #0008}
+  .actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .btn{appearance:none;border:1px solid #78350f;background:linear-gradient(180deg,#451a03,#1c1917);color:#fef3c7;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;user-select:none}
+  .btn:hover{transform:translateY(-1px);border-color:#a16207;box-shadow:0 6px 14px #0003}
+  .btn.primary{background:linear-gradient(180deg,#d97706,#a16207);color:#fffbeb;border-color:#92400e;box-shadow:0 6px 16px #a1620735}
+  .btn.ghost{background:transparent}
+  .btn.small{padding:5px 9px;font-size:11px}
+  .btn:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+  #wrap{max-width:980px;margin:0 auto;padding:0 12px 16px}
+  #board{background:linear-gradient(180deg,#292524 0%,#1c1917 100%);border:1px solid #78350f;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px #0005;position:relative}
+  #canvasWrap{position:relative;aspect-ratio:900/600;max-height:min(64vh,640px);background:var(--sand)}
+  canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+  canvas.grabbing{cursor:grabbing}
+  @media(max-width:640px){#canvasWrap{aspect-ratio:4/3}}
+  #overlay{position:absolute;inset:0;display:grid;place-items:center;padding:16px;pointer-events:none}
+  .card{pointer-events:auto;background:linear-gradient(180deg,#1c1917f2,#292524f2);border:1px solid #78350f;border-radius:16px;padding:16px 14px;max-width:560px;width:100%;box-shadow:0 18px 44px #0007;backdrop-filter: blur(8px);text-align:center;animation:pop .36s cubic-bezier(.22,.8,.3,1);color:#fef3c7}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)} to{opacity:1;transform:none}}
+  .card h2{margin:2px 0 6px;font-size:20px;color:#fef3c7}
+  .card p{margin:0;color:#fde68a;line-height:1.5;font-size:13px}
+  .card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .hint{font-size:11px;color:#fde68a;margin-top:8px;opacity:.7}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;background:#1c1917;border:1px solid #78350f;color:#fcd34d;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  #hud{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-size:11px}
+  #hud .chip{pointer-events:auto;background:#1c1917dd;border:1px solid #78350f;border-radius:999px;padding:5px 9px;display:flex;align-items:center;gap:7px;box-shadow:0 4px 12px #0003;backdrop-filter: blur(4px);color:#fef3c7}
+  #hud .chip b{color:#fcd34d}
+  #herbier{position:fixed;inset:0;background:#1c191766;backdrop-filter: blur(7px);display:none;place-items:center;padding:14px;z-index:20}
+  #herbier.open{display:grid}
+  .sheet{background:linear-gradient(180deg,#292524,#1c1917);border:1px solid #78350f;border-radius:16px;max-width:720px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 22px 54px #0006;animation:pop .26s ease;color:#fef3c7}
+  .sheet header{margin:0;padding:12px 14px;border:none;border-bottom:1px solid #78350f;background:transparent;box-shadow:none;border-radius:0}
+  .sheet header h3{margin:0;font-size:15px;color:#fef3c7}
+  .grid{display:grid;grid-template-columns: repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:12px}
+  .tile{background:#1c1917;border:1px solid #78350f;border-radius:12px;padding:10px;text-align:left;transition:.2s}
+  .tile.done{border-color:#a16207;box-shadow:0 6px 16px #a1620712;background:linear-gradient(180deg,#292524,#1c1917)}
+  .tile .thumb{height:72px;border-radius:8px;background:linear-gradient(180deg,#e7c9a9,#d9b99b);border:1px solid #78350f;display:grid;place-items:center;overflow:hidden;position:relative}
+  .tile h4{margin:7px 0 2px;font-size:13px;color:#fef3c7}
+  .tile p{margin:0;color:#fde68a;font-size:11px;line-height:1.35;opacity:.85}
+  .tile .tag{font-size:10px;color:#fcd34d;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  footer{max-width:980px;margin:8px auto 14px;padding:0 12px;color:#fde68a;font-size:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;opacity:.8}
+  footer kbd{border:1px solid #78350f;background:#292524;border-bottom-width:2px;padding:1px 5px;border-radius:6px;font-size:10px;color:#fef3c7}
+  .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(12px);background:#1c1917;border:1px solid #78350f;color:#fef3c7;padding:7px 11px;border-radius:999px;font-size:11px;opacity:0;pointer-events:none;transition:.28s;z-index:50;box-shadow:0 10px 22px #0004}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .scorebar{height:6px;background:#292524;border-radius:999px;overflow:hidden;border:1px solid #78350f;margin-top:6px}
+  .scorebar i{display:block;height:100%;width:0;transition:width .5s ease}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="emoji" aria-hidden="true">⭕</div>
+    <div>
+      <h1>Le Cercle de Sable</h1>
+      <p>Sable — cercle — marée</p>
+    </div>
+  </div>
+  <div class="meta">
+    <div class="title" id="titleEl">Rituel — 0/5</div>
+    <div class="sub" id="subEl">Trace un cercle parfait, la marée monte</div>
+    <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progBar"></i><span id="progText">0%</span></div>
+  </div>
+  <div class="actions">
+    <button class="btn small" id="btnHerbier" aria-label="Journal (H)">Journal <span id="herbCount" style="opacity:.7">(0/5)</span></button>
+    <button class="btn small ghost" id="btnHelp" aria-label="Aide">?</button>
+    <button class="btn small ghost" id="btnMute" aria-label="Son">🔊</button>
+    <button class="btn small ghost" id="btnReset" aria-label="Recommencer">↺</button>
+  </div>
+</header>
+
+<div id="wrap">
+  <div id="board">
+    <div id="canvasWrap">
+      <canvas id="c" width="900" height="600" aria-label="Sable rituel — trace un cercle au doigt ou à la souris"></canvas>
+      <div id="hud" aria-hidden="true">
+        <div class="chip">Cercles <b id="scoreEl">0</b> · <span id="tryEl">0 essais</span></div>
+        <div class="chip" id="tideChip">〰️ marée 12%</div>
+        <div class="chip"><span id="levelEl">Marée 1/5</span> · <span id="circleEl">Cercle 1/3</span></div>
+      </div>
+      <div id="overlay" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <kbd>Souris / doigt</kbd> tracer le cercle &nbsp; <kbd>H</kbd> journal &nbsp; <kbd>R</kbd> recommencer &nbsp; <kbd>M</kbd> son &nbsp; <kbd>1-5</kbd> marée &nbsp; <kbd>Entrée</kbd> valider
+  </div>
+  <div style="opacity:.7">Sauvegarde auto · <span id="saveInfo">mémoire locale</span> · <span id="capInfo"></span></div>
+</footer>
+
+<div id="herbier" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Journal des marées">
+    <header>
+      <div>
+        <h3>Journal — cinq marées</h3>
+        <div style="color:#fde68a;font-size:11px;opacity:.85">Trois cercles par marée. La perfection est une question de fermeture, de régularité et de centre.</div>
+      </div>
+      <button class="btn small" id="btnCloseHerbier">Fermer</button>
+    </header>
+    <div class="grid" id="herbGrid"></div>
+    <div style="padding:0 12px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn small ghost" id="btnExport">Copier sauvegarde</button>
+      <button class="btn small ghost" id="btnClear">Effacer progression</button>
+      <span id="lbInfo" style="font-size:11px;color:#fde68a;opacity:.8"></span>
+      <span style="margin-left:auto;font-size:11px;color:#fde68a;opacity:.6"><kbd>Échap</kbd> fermer</span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+const $=s=>document.getElementById(s);
+const c=$('c'), g=c.getContext('2d');
+const overlay=$('overlay'), toastEl=$('toast');
+const progBar=$('progBar'), progText=$('progText'), titleEl=$('titleEl'), subEl=$('subEl');
+const scoreEl=$('scoreEl'), levelEl=$('levelEl'), tryEl=$('tryEl');
+const circleEl=$('circleEl'), tideChip=$('tideChip');
+const saveInfo=$('saveInfo'), capInfo=$('capInfo'), herbCount=$('herbCount');
+
+let toastT=null; function toast(m,ms=2200){ toastEl.textContent=m; toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=> toastEl.classList.remove('show'), ms); }
+
+// Atlas
+let atlas=null, caps={progression:false, identite:false, classement:false, memoire:true};
+function readAtlas(){ try{ if(window.atlasJeu){ atlas=window.atlasJeu; caps=atlas.capacites||caps; return true; } }catch{} return false; }
+readAtlas(); let atlasTries=0; const atlasTimer=setInterval(()=>{ if(readAtlas()){ refreshCap(); clearInterval(atlasTimer);} else if(++atlasTries>20) clearInterval(atlasTimer); },130);
+window.addEventListener('message', e=>{ if(e&&e.data&&(e.data.type==='atlasJeu:ready'||e.data.atlasJeu)){ readAtlas(); refreshCap(); } });
+function refreshCap(){
+  const hp=!!caps.progression, hc=!!caps.classement, hi=!!caps.identite;
+  capInfo.textContent = hp?'progression · compte':'mémoire locale';
+  if(hc) capInfo.textContent+=' · classement';
+  if(hi && atlas && atlas.identite && atlas.identite.pseudo) capInfo.textContent+=' · '+atlas.identite.pseudo;
+  if(hp) saveInfo.textContent='progression · compte Atlas';
+  const lb=$('lbInfo'); if(lb) lb.textContent = hc ? 'Classement actif — envoi à chaque marée.' : 'Progression locale.';
+}
+refreshCap();
+
+// Save
+const LS_KEY='sand-ritual-circle-v1';
+function defaultSave(){ return { bestScore:0, marees:[0,0,0,0,0], seenIntro:false, tries:0, totalDrawn:0 }; }
+function loadSave(){
+  try{ if(atlas && typeof atlas.charger==='function'){ const d=atlas.charger(); if(d && typeof d==='object' && Object.keys(d).length) return {...defaultSave(), ...d}; } }catch{}
+  try{ const raw=localStorage.getItem(LS_KEY); if(raw) return {...defaultSave(), ...JSON.parse(raw)}; }catch{}
+  return defaultSave();
+}
+function saveSave(s){ try{ localStorage.setItem(LS_KEY, JSON.stringify(s)); }catch{} try{ if(atlas && typeof atlas.sauver==='function') atlas.sauver(s); }catch{} }
+let SAVE=loadSave();
+if(readAtlas()){ try{ const d=atlas.charger(); if(d && Array.isArray(d.marees) && d.marees.join(',').length > SAVE.marees.join(',').length) SAVE={...SAVE,...d}; }catch{} }
+
+// Audio
+let AC=null, muted=false;
+try{ if(localStorage.getItem('sand-mute')==='1') muted=true; }catch{}
+function ensureAC(){ if(AC) return; try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch{} }
+function tone(f,dur=0.13,type='sine',gain=0.09,when=0){ if(muted||!AC) return; const o=AC.createOscillator(), gg=AC.createGain(); o.type=type; o.frequency.value=f; gg.gain.value=gain; o.connect(gg).connect(AC.destination); const t=AC.currentTime+when; gg.gain.setValueAtTime(gain,t); gg.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.start(t); o.stop(t+dur+0.02); }
+function sfxDraw(){ ensureAC(); tone(320,0.07,'triangle',0.04); }
+function sfxGood(){ ensureAC(); [0,4,7,12].forEach((st,j)=> tone(261*Math.pow(2,st/12),0.22,'sine',0.08, j*0.08)); }
+function sfxOk(){ ensureAC(); tone(440,0.14,'sine',0.07); tone(550,0.14,'sine',0.05,0.09); }
+function sfxBad(){ ensureAC(); tone(180,0.18,'sawtooth',0.05); tone(140,0.22,'square',0.04,0.08); }
+function sfxTide(){ ensureAC(); tone(90,0.6,'sine',0.04); }
+if(muted) $('btnMute').textContent='🔇';
+
+// Marees : 5 niveaux
+const MAREES = [
+  {id:'aube', name:'Aube — sable frais', tideRate:7, radius:88, pass:58, timeLimit:52, desc:'Marée lente. Le cercle respire.'},
+  {id:'matin', name:'Matin — sable humide', tideRate:9, radius:80, pass:62, timeLimit:48, desc:'Le grain se resserre.'},
+  {id:'midi', name:'Midi — soleil droit', tideRate:11.5, radius:72, pass:66, timeLimit:44, desc:'Chaleur, trait fin.'},
+  {id:'soir', name:'Soir — vent levé', tideRate:14, radius:64, pass:70, timeLimit:38, desc:'Le vent tire le geste.'},
+  {id:'nuit', name:'Nuit — grande marée', tideRate:17, radius:56, pass:74, timeLimit:34, desc:'Trois cercles parfaits ou rien.'},
+];
+
+let W=900,H=600, DPR=Math.min(2, window.devicePixelRatio||1);
+let maree = 1;
+let cercleIdx = 0; // 0,1,2 dans la marée
+let mareeScores = [[],[],[],[],[]]; // per maree store scores history?
+let currentScores = []; // scores of current maree attempt (0-3)
+let mareeElapsed = 0;
+let tideH = 48;
+let trail = [];
+let isDrawing = false;
+let paused = false;
+let lastT = 0;
+let tries = SAVE.tries||0;
+let bursts = [];
+let target = null;
+let evalResult = null;
+let tideWarned = false;
+let totalCercles = SAVE.bestScore||0;
+let finishedMaree = false;
+
+function calcTotalDone(){
+  return SAVE.marees.filter(v=>v===1).length;
+}
+function updateHeader(){
+  const done=calcTotalDone();
+  const totalCerclesDone = SAVE.marees.reduce((a,v,i)=> a + (v?3:0),0) + (SAVE.marees[maree-1]?0: currentScores.filter(s=>s>=MAREES[maree-1].pass).length);
+  // prog based on marees
+  titleEl.textContent=`Rituel — ${done}/5`;
+  subEl.textContent= MAREES[maree-1].name + ' · Cercle '+(cercleIdx+1)+'/3';
+  const pct=Math.round(done/5*100);
+  progBar.style.width=pct+'%'; progText.textContent=pct+'%';
+  progBar.parentElement.setAttribute('aria-valuenow', String(pct));
+  scoreEl.textContent=String(totalCercles);
+  levelEl.textContent=`Marée ${maree}/5`;
+  circleEl.textContent=`Cercle ${Math.min(3,cercleIdx+1)}/3`;
+  tryEl.textContent=`${tries} essais`;
+  herbCount.textContent=`(${done}/5)`;
+  const tidePct=Math.min(100, Math.round((tideH-48)/(H-48-90)*100));
+  tideChip.textContent=`〰️ marée ${tidePct}%`;
+  tideChip.style.opacity = tidePct>70 ? '1' : '0.85';
+  tideChip.style.background = tidePct>82 ? '#451a03dd' : '#1c1917dd';
+  tideChip.style.borderColor = tidePct>82 ? '#ef4444' : '#78350f';
+  if(tidePct>82) tideChip.style.color='#fecaca'; else tideChip.style.color='#fef3c7';
+}
+
+function makeTarget(){
+  const base = MAREES[maree-1];
+  const R = base.radius * (0.92 + Math.random()*0.16);
+  const margin = R + 26;
+  const safeTop = 86;
+  const safeBottom = H - tideH - R - 22;
+  // ensure safeBottom > safeTop+100, else clamp
+  const yMax = Math.max(safeTop+40, Math.min(safeBottom, H*0.62));
+  const yMin = safeTop;
+  const cx = 220 + Math.random()*(W-440);
+  const cy = yMin + Math.random()*Math.max(20, yMax - yMin);
+  const clampedY = Math.min(Math.max(cy, 110), H - tideH - R - 18);
+  return {x:cx, y:clampedY, r:R};
+}
+function resetMareeState(){
+  mareeElapsed=0; tideH=48; currentScores=[]; cercleIdx=0; trail=[]; isDrawing=false; bursts=[]; finishedMaree=false; evalResult=null; tideWarned=false;
+  target=makeTarget();
+  hideOverlay();
+  updateHeader();
+  if(!SAVE.seenIntro && maree===1 && calcTotalDone()===0) showIntro();
+}
+function nextCercle(){
+  if(cercleIdx < 2){
+    cercleIdx++;
+    trail=[]; evalResult=null;
+    target=makeTarget();
+    updateHeader();
+    toast('Cercle '+ (cercleIdx+1) +'/3 — trace');
+    sfxOk();
+  } else {
+    // maree finie
+    finishMaree();
+  }
+}
+
+// Eval
+function evaluate(trailPts, tgt){
+  const n = trailPts.length;
+  if(n < 24) return {score:0, detail:'trop court', circularity:0, closure:0, radius:0, center:0, coverage:0};
+  let sx=0, sy=0;
+  for(const p of trailPts){ sx+=p.x; sy+=p.y; }
+  const cx=sx/n, cy=sy/n;
+  const dists = trailPts.map(p=> Math.hypot(p.x-cx, p.y-cy));
+  const mean = dists.reduce((a,b)=>a+b,0)/n;
+  if(mean < 12) return {score:0, detail:'trop petit', circularity:0, closure:0, radius:0, center:0, coverage:0};
+  let vari=0; for(const d of dists) vari+=(d-mean)*(d-mean);
+  vari/=n; const std=Math.sqrt(vari);
+  const circularity = Math.max(0, 1 - (std/mean));
+  const closureDist = Math.hypot(trailPts[0].x - trailPts[n-1].x, trailPts[0].y - trailPts[n-1].y);
+  const closureScore = Math.max(0, 1 - closureDist/(mean*1.25));
+  const centerDist = Math.hypot(cx - tgt.x, cy - tgt.y);
+  const centerScore = Math.max(0, 1 - centerDist/(tgt.r*0.50));
+  const radiusDiff = Math.abs(mean - tgt.r)/tgt.r;
+  const radiusScore = Math.max(0, 1 - radiusDiff*1.5);
+  // coverage
+  let angs = trailPts.map(p=> Math.atan2(p.y - cy, p.x - cx));
+  // normalize to -PI..PI already; sort
+  angs.sort((a,b)=>a-b);
+  let maxGap=0;
+  for(let i=1;i<angs.length;i++) maxGap=Math.max(maxGap, angs[i]-angs[i-1]);
+  const wrapGap = (angs[0]+Math.PI*2) - angs[angs.length-1];
+  maxGap=Math.max(maxGap, wrapGap);
+  const coverage = Math.max(0, 1 - maxGap/(Math.PI*0.88));
+  // total length vs expected circumference
+  let totalLen=0; for(let i=1;i<n;i++) totalLen+= Math.hypot(trailPts[i].x-trailPts[i-1].x, trailPts[i].y-trailPts[i-1].y);
+  const expected = 2*Math.PI*mean;
+  const lenScore = Math.max(0, 1 - Math.abs(totalLen - expected)/expected *0.9);
+  // weighted
+  const final = 0.26*circularity + 0.18*closureScore + 0.18*radiusScore + 0.14*centerScore + 0.14*coverage + 0.10*lenScore;
+  const score = Math.round(final*100);
+  let detail='';
+  if(score>=85) detail='parfait';
+  else if(score>=75) detail='beau cercle';
+  else if(score>=60) detail='cercle tenu';
+  else if(score>=40) detail='ébauche';
+  else detail='raté';
+  return {score, detail, circularity, closure:closureScore, radius:radiusScore, center:centerScore, coverage, lenScore, mean, cx, cy, maxGap};
+}
+
+// Input
+function getPos(e){
+  const rect=c.getBoundingClientRect(); const sx=c.width/rect.width, sy=c.height/rect.height;
+  const cx=e.touches? e.touches[0].clientX : e.clientX, cy=e.touches? e.touches[0].clientY : e.clientY;
+  return {x:(cx-rect.left)*sx/DPR, y:(cy-rect.top)*sy/DPR};
+}
+let pointerDown=false;
+c.addEventListener('pointerdown', e=>{
+  e.preventDefault(); ensureAC(); if(AC && AC.state==='suspended') AC.resume();
+  if(paused) return;
+  if(finishedMaree) return;
+  const p=getPos(e);
+  // only accept if not under water heavily? allow anywhere above tide
+  if(p.y > H - tideH + 8) { toast('Sous l’eau — trace plus haut'); return; }
+  isDrawing=true; pointerDown=true; trail=[p]; c.setPointerCapture(e.pointerId); c.classList.add('grabbing');
+});
+c.addEventListener('pointermove', e=>{
+  if(!isDrawing||paused) return;
+  const p=getPos(e);
+  if(p.y > H - tideH + 6) { // hitting water, stop
+    // allow but fade?
+  }
+  const last=trail[trail.length-1];
+  if(!last || Math.hypot(p.x-last.x, p.y-last.y) > 1.2){
+    trail.push(p);
+    if(trail.length%3===0) sfxDraw();
+  }
+});
+function endDraw(e){
+  if(!isDrawing) return;
+  isDrawing=false; pointerDown=false; c.classList.remove('grabbing');
+  if(paused) return;
+  if(trail.length < 18){ toast('Geste trop court — entoure le centre'); trail=[]; return; }
+  const res = evaluate(trail, target);
+  evalResult=res;
+  tries++; SAVE.tries=tries; SAVE.totalDrawn=(SAVE.totalDrawn||0)+1; saveSave(SAVE); updateHeader();
+  const pass = MAREES[maree-1].pass;
+  if(res.score >= pass){
+    currentScores.push(res.score);
+    totalCercles = Math.max(totalCercles, SAVE.bestScore||0);
+    // animate bursts
+    for(let i=0;i<18;i++) bursts.push({x:target.x + Math.cos(i/18*Math.PI*2)*res.mean, y:target.y + Math.sin(i/18*Math.PI*2)*res.mean, vx:(Math.random()-0.5)*3.2, vy:(Math.random()-0.5)*3.2, life:1, r:1.7+Math.random()*1.4, col:'#f59e0b'});
+    sfxGood();
+    showSuccess(res);
+  } else {
+    sfxBad();
+    for(let i=0;i<10;i++) bursts.push({x:trail[trail.length-1]?.x||target.x, y:trail[trail.length-1]?.y||target.y, vx:(Math.random()-0.5)*2.5, vy:(Math.random()-0.5)*2.5-0.6, life:1, r:1.4, col:'#ef4444'});
+    showFail(res);
+  }
+}
+c.addEventListener('pointerup', endDraw);
+c.addEventListener('pointercancel', ()=>{ isDrawing=false; c.classList.remove('grabbing'); });
+c.addEventListener('pointerleave', ()=>{ if(isDrawing && !pointerDown) { /* keep */ } });
+
+window.addEventListener('keydown', e=>{
+  const k=e.key.toLowerCase();
+  if(k==='r'){ resetMareeState(); toast('Marée recommencée'); }
+  if(k==='m'){ toggleMute(); }
+  if(k==='h'){ toggleHerbier(); }
+  if(k>='1'&&k<='5'){ maree=parseInt(k,10); resetMareeState(); }
+  if(k==='enter' && document.querySelector('#overlay .card')){ const b=document.querySelector('#overlay .card .btn.primary'); if(b) b.click(); }
+  if(k==='escape' && $('herbier').classList.contains('open')) closeHerbier();
+  if(k==='escape' && overlay.innerHTML) { if(currentScores.length>0) hideOverlay(); }
+});
+
+function update(dt){
+  if(paused) return;
+  if(finishedMaree) { /* still animate bursts */ }
+  else {
+    const rate = MAREES[maree-1].tideRate;
+    mareeElapsed += dt;
+    tideH = 48 + mareeElapsed * rate;
+    if(tideH > H-62) tideH = H-62;
+    // warn
+    if(!tideWarned && tideH > H*0.58){ tideWarned=true; toast('La marée monte — vite !'); sfxTide(); }
+    // time limit fail
+    const limit = MAREES[maree-1].timeLimit;
+    if(mareeElapsed > limit && currentScores.length < 3){
+      // tide over
+      if(!overlay.innerHTML) showTideOver();
+    }
+  }
+  // bursts
+  for(let i=bursts.length-1;i>=0;i--){ const b=bursts[i]; b.x+=b.vx; b.y+=b.vy; b.vy+=0.07; b.life-=dt*1.9; if(b.life<=0) bursts.splice(i,1); }
+}
+
+function draw(){
+  g.setTransform(DPR,0,0,DPR,0,0);
+  g.clearRect(0,0,W,H);
+  const t=Date.now()*0.001;
+  // sable base
+  g.fillStyle='#e7c9a9'; g.fillRect(0,0,W,H);
+  // subtle vignette
+  const vig=g.createRadialGradient(W/2, H/2, Math.min(W,H)*0.35, W/2, H/2, W*0.9);
+  vig.addColorStop(0,'rgba(255,255,255,0.08)'); vig.addColorStop(1,'rgba(68,32,12,0.18)');
+  g.fillStyle=vig; g.fillRect(0,0,W,H);
+  // grains
+  g.fillStyle='rgba(120,53,15,0.07)';
+  for(let i=0;i<220;i++){
+    const x=(i*137.508)%W, y=(i*73.417 + t*2)%H;
+    const rr=(i%3)*0.6+0.3;
+    g.beginPath(); g.arc((x + Math.sin(i*0.31+t*0.5)*8)%W, y, rr,0,Math.PI*2); g.fill();
+  }
+  // faint footprints maybe
+  // target guide
+  if(target){
+    // outer glow
+    g.save(); g.globalAlpha=0.10; g.fillStyle='#a16207';
+    g.beginPath(); g.arc(target.x, target.y, target.r+14,0,Math.PI*2); g.fill(); g.restore();
+    // dashed ideal
+    g.save(); g.setLineDash([8,7]); g.strokeStyle='rgba(161,98,7,0.42)'; g.lineWidth=1.4;
+    g.beginPath(); g.arc(target.x, target.y, target.r,0,Math.PI*2); g.stroke(); g.restore();
+    // inner guide
+    g.save(); g.strokeStyle='rgba(161,98,7,0.18)'; g.lineWidth=1; g.setLineDash([2,6]);
+    g.beginPath(); g.arc(target.x, target.y, target.r*0.58,0,Math.PI*2); g.stroke(); g.restore();
+    // centre
+    g.fillStyle='#a16207'; g.beginPath(); g.arc(target.x, target.y, 3.2,0,Math.PI*2); g.fill();
+    g.fillStyle='rgba(255,255,255,0.9)'; g.beginPath(); g.arc(target.x+0.6, target.y-0.7, 1.1,0,Math.PI*2); g.fill();
+    // orientation cross faint
+    g.strokeStyle='rgba(161,98,7,0.22)'; g.lineWidth=1; g.setLineDash([3,5]);
+    g.beginPath(); g.moveTo(target.x-target.r-8, target.y); g.lineTo(target.x+target.r+8, target.y); g.moveTo(target.x, target.y-target.r-8); g.lineTo(target.x, target.y+target.r+8); g.stroke();
+    g.setLineDash([]);
+    // label
+    g.fillStyle='rgba(120,53,15,0.55)'; g.font='700 10px ui-sans-system'; g.textAlign='center';
+    g.fillText('⭕ '+Math.round(target.r)+'px', target.x, target.y - target.r -14);
+    g.textAlign='left';
+  }
+  // trail (sand groove)
+  if(trail.length>1){
+    g.save(); g.lineCap='round'; g.lineJoin='round';
+    // shadow
+    g.strokeStyle='rgba(68,32,12,0.14)'; g.lineWidth=6.5;
+    g.beginPath(); g.moveTo(trail[0].x, trail[0].y); for(let i=1;i<trail.length;i++) g.lineTo(trail[i].x, trail[i].y); g.stroke();
+    // main groove
+    g.strokeStyle='#78350f'; g.lineWidth=2.8; g.globalAlpha=0.92;
+    g.beginPath(); g.moveTo(trail[0].x, trail[0].y); for(let i=1;i<trail.length;i++) g.lineTo(trail[i].x, trail[i].y); g.stroke();
+    // highlight
+    g.strokeStyle='rgba(231,201,169,0.55)'; g.lineWidth=1; g.globalAlpha=0.9;
+    g.beginPath(); g.moveTo(trail[0].x, trail[0].y); for(let i=1;i<trail.length;i++) g.lineTo(trail[i].x, trail[i].y); g.stroke();
+    // start dot
+    g.globalAlpha=1; g.fillStyle='#f59e0b'; g.beginPath(); g.arc(trail[0].x, trail[0].y, 4.2,0,Math.PI*2); g.fill();
+    g.fillStyle='#fffbeb'; g.beginPath(); g.arc(trail[0].x, trail[0].y, 1.7,0,Math.PI*2); g.fill();
+    g.restore();
+  }
+  // if evalResult, show its centroid and mean circle faint
+  if(evalResult && !isDrawing && trail.length){
+    const er=evalResult;
+    if(er.cx && er.mean){
+      g.save(); g.globalAlpha=0.22; g.strokeStyle= er.score>=MAREES[maree-1].pass ? '#a16207' : '#ef4444'; g.lineWidth=1.2; g.setLineDash([4,4]);
+      g.beginPath(); g.arc(er.cx, er.cy, er.mean,0,Math.PI*2); g.stroke(); g.restore();
+      g.fillStyle= er.score>=MAREES[maree-1].pass ? '#a16207' : '#ef4444'; g.globalAlpha=0.9; g.beginPath(); g.arc(er.cx, er.cy, 2.6,0,Math.PI*2); g.fill();
+    }
+  }
+  // tide water
+  const tideY = H - tideH;
+  const seaGrad=g.createLinearGradient(0,tideY,0,H);
+  seaGrad.addColorStop(0,'#38bdf8'); seaGrad.addColorStop(0.22,'#0ea5e9'); seaGrad.addColorStop(0.55,'#0284c7'); seaGrad.addColorStop(1,'#0c4a6e');
+  g.fillStyle=seaGrad;
+  g.beginPath();
+  g.moveTo(0, H);
+  g.lineTo(0, tideY+6);
+  // wave top
+  for(let x=0;x<=W;x+=18){
+    const wy = tideY + Math.sin(x*0.022 + t*2.2)*5 + Math.cos(x*0.012 - t*1.1)*3;
+    g.lineTo(x, wy);
+  }
+  g.lineTo(W, H); g.closePath(); g.fill();
+  // foam
+  g.strokeStyle='rgba(255,255,255,0.72)'; g.lineWidth=2; g.globalAlpha=0.9;
+  g.beginPath();
+  for(let x=0;x<=W;x+=10){
+    const wy = tideY + Math.sin(x*0.022 + t*2.2)*5 + Math.cos(x*0.012 - t*1.1)*3;
+    if(x===0) g.moveTo(x,wy); else g.lineTo(x,wy);
+  }
+  g.stroke();
+  // foam dots
+  g.fillStyle='rgba(255,255,255,0.55)';
+  for(let i=0;i<W;i+=36){
+    const x=i + Math.sin(t*0.8 + i*0.07)*6;
+    const y=tideY + Math.sin(i*0.02 + t*1.6)*4 -2;
+    g.beginPath(); g.ellipse(x,y, 7,2.2,0,0,Math.PI*2); g.fill();
+  }
+  g.globalAlpha=1;
+  // tide label
+  g.fillStyle='rgba(255,255,255,0.85)'; g.font='700 9px ui-sans-system'; g.textAlign='right';
+  g.fillText('〰️ marée', W-10, tideY+14);
+  // bursts
+  for(const b of bursts){
+    g.globalAlpha=Math.max(0,b.life)*0.95; g.fillStyle=b.col||'#f59e0b'; g.shadowColor=b.col||'#f59e0b'; g.shadowBlur=6;
+    g.beginPath(); g.arc(b.x,b.y,b.r,0,Math.PI*2); g.fill(); g.shadowBlur=0; g.globalAlpha=1;
+  }
+  // subtle sand edge at waterline wet sand
+  g.fillStyle='rgba(68,32,12,0.13)'; g.fillRect(0, tideY-10, W, 10);
+}
+
+// Overlays
+function show(html){ overlay.innerHTML=html; overlay.style.pointerEvents='auto'; paused=true; overlay.firstElementChild?.focus?.(); }
+function hideOverlay(){ overlay.innerHTML=''; overlay.style.pointerEvents='none'; paused=false; lastT=performance.now(); }
+function showIntro(){
+  show(`<div class="card" role="dialog" aria-label="Bienvenue">
+    <div class="badge">⭕ sable prêt</div>
+    <h2>Laisse le cercle fermé</h2>
+    <p>Trace d'un seul geste un cercle autour du point.<br>La <b style="color:#fcd34d">régularité</b>, la <b style="color:#fcd34d">fermeture</b> et le <b style="color:#fcd34d">centre</b> font le score.</p>
+    <p style="font-size:11px;color:#fde68a;opacity:.8;margin-top:6px">3 cercles par marée · 5 marées · la mer monte sans attendre.</p>
+    <div style="margin:10px 0 0;background:#1c1917;border:1px solid #78350f;border-radius:10px;padding:8px 10px;text-align:left;font-size:11px;color:#fde68a;line-height:1.45">
+      <b style="color:#fcd34d">Astuce :</b> pose le doigt près du pointillé, fais le tour sans relever, reviens au point de départ. Plus le trait est régulier, plus le score grimpe.
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btnGo">Tracer</button>
+      <button class="btn" id="btnHow">Détails</button>
+    </div>
+    <div class="hint">Sauvegarde : ${caps.progression?'compte Atlas':'mémoire locale'} · Classement : cercles parfaits</div>
+  </div>`);
+  $('btnGo')?.addEventListener('click', ()=>{ SAVE.seenIntro=true; saveSave(SAVE); hideOverlay(); toast('⭕ Trace le premier cercle'); });
+  $('btnHow')?.addEventListener('click', showHelp);
+}
+function showHelp(){
+  show(`<div class="card" role="dialog" aria-label="Aide">
+    <div class="badge">✦ le geste juste</div>
+    <h2>Comment tenir le cercle ?</h2>
+    <div style="text-align:left;font-size:12px;color:#fde68a;line-height:1.55;margin:8px 0">
+      <b style="color:#fcd34d">Un seul trait :</b> appuie et entoure le centre en un geste continu.<br>
+      <b>Fermeture :</b> reviens à moins d'un rayon du départ — sinon l'anneau casse.<br>
+      <b>Régularité :</b> garde la même distance du centre tout le tour.<br>
+      <b>Taille :</b> colle au pointillé — trop grand ou petit pénalise.<br>
+      <b>Marée :</b> barre en haut : elle monte. À 80% le sable disparaît sous l'eau.<br>
+      <b>Seuils :</b> chaque marée exige plus — de 58 à 74 /100. Trois cercles validés = marée tenue.
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btnOk">Compris</button>
+      <button class="btn" id="btnHerb2">Journal</button>
+    </div>
+  </div>`);
+  $('btnOk')?.addEventListener('click', hideOverlay);
+  $('btnHerb2')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+}
+function showSuccess(res){
+  const pass=MAREES[maree-1].pass;
+  const pct=res.score;
+  const isLastCircle = currentScores.length===3; // we already pushed, so if 3 then maree done? actually push before call, so check after
+  // but we called push before show, so currentScores length is circle count done
+  const mareeDone = currentScores.length===3;
+  const col = pct>=82 ? '#f59e0b' : pct>=70 ? '#a16207' : '#92400e';
+  const msg = pct>=85 ? 'Parfait — le sable tient.' : pct>=70 ? 'Beau cercle — la marée recule un peu.' : 'Cercle tenu — juste au-dessus du seuil.';
+  show(`<div class="card" role="dialog" aria-label="Cercle réussi">
+    <div class="badge">✦ ${res.detail} · ${pct}/100</div>
+    <h2 style="color:#fef3c7">${mareeDone?'Marée tenue !':'Cercle validé'}</h2>
+    <p>${msg}<br><span style="font-size:11px;opacity:.8">Seuil marée ${maree} : ${pass} · ${currentScores.length}/3 cercles</span></p>
+    <div class="scorebar"><i style="width:${pct}%;background:${col}"></i></div>
+    <div style="display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap">
+      <span style="background:#1c1917;border:1px solid #78350f;border-radius:999px;padding:3px 7px;font-size:10px;color:#fde68a">régularité ${Math.round(res.circularity*100)}%</span>
+      <span style="background:#1c1917;border:1px solid #78350f;border-radius:999px;padding:3px 7px;font-size:10px;color:#fde68a">fermeture ${Math.round(res.closure*100)}%</span>
+      <span style="background:#1c1917;border:1px solid #78350f;border-radius:999px;padding:3px 7px;font-size:10px;color:#fde68a">centre ${Math.round(res.center*100)}%</span>
+    </div>
+    <div style="margin:8px auto 0;display:flex;gap:6px;justify-content:center">
+      ${[0,1,2].map(i=> `<span style="width:28px;height:28px;border-radius:50%;background:${i<currentScores.length?'#a16207':'#292524'};color:${i<currentScores.length?'#fffbeb':'#fde68a'};border:1px solid #78350f;display:grid;place-items:center;font-size:11px;font-weight:800">${i<currentScores.length?'✓':i+1}</span>`).join('')}
+    </div>
+    <div class="row">
+      ${mareeDone ? `<button class="btn primary" id="btnNextMaree">Marée suivante</button>` : `<button class="btn primary" id="btnNextCircle">Cercle suivant</button>`}
+      <button class="btn" id="btnSeeJournal">Journal</button>
+    </div>
+    <div class="hint">Astuce : ralentis près de la fermeture, vise le point orange.</div>
+  </div>`);
+  $('btnNextCircle')?.addEventListener('click', ()=>{ hideOverlay(); trail=[]; evalResult=null; target=makeTarget(); updateHeader(); });
+  $('btnNextMaree')?.addEventListener('click', ()=>{ hideOverlay(); finishMaree(); });
+  $('btnSeeJournal')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+}
+function showFail(res){
+  const pass=MAREES[maree-1].pass;
+  const pct=res.score;
+  let conseq='';
+  if(res.closure<0.55) conseq='Reviens plus près du départ — l’anneau est ouvert.';
+  else if(res.circularity<0.55) conseq='Ralentis et garde le même rayon — le trait ondule.';
+  else if(res.radius<0.55) conseq='Colle au pointillé — diamètre trop loin.';
+  else if(res.center<0.55) conseq='Recentrage : le milieu s’est décalé.';
+  else if(res.coverage<0.55) conseq='Tour incomplet — il manque un arc.';
+  else conseq='Pas loin — reprends le souffle et referme.';
+  show(`<div class="card" role="dialog" aria-label="Cercle raté">
+    <div class="badge" style="color:#fecaca;border-color:#7f1d1d">✗ ${res.detail} · ${pct}/100 — seuil ${pass}</div>
+    <h2 style="color:#fef3c7">L’anneau cède</h2>
+    <p>${conseq}</p>
+    <div class="scorebar"><i style="width:${pct}%;background:#ef4444"></i></div>
+    <div style="display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap">
+      <span style="background:#1c1917;border:1px solid #7f1d1d;border-radius:999px;padding:3px 7px;font-size:10px;color:#fecaca">régularité ${Math.round(res.circularity*100)}%</span>
+      <span style="background:#1c1917;border:1px solid #7f1d1d;border-radius:999px;padding:3px 7px;font-size:10px;color:#fecaca">fermeture ${Math.round(res.closure*100)}%</span>
+      <span style="background:#1c1917;border:1px solid #7f1d1d;border-radius:999px;padding:3px 7px;font-size:10px;color:#fecaca">centre ${Math.round(res.center*100)}%</span>
+    </div>
+    <div style="margin:8px auto 0;display:flex;gap:6px;justify-content:center">
+      ${[0,1,2].map(i=> `<span style="width:28px;height:28px;border-radius:50%;background:${i<currentScores.length?'#a16207':'#292524'};color:${i<currentScores.length?'#fffbeb':'#fde68a'};border:1px solid #78350f;display:grid;place-items:center;font-size:11px;font-weight:800">${i<currentScores.length?'✓':i+1}</span>`).join('')}
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btnRetry">Retracer</button>
+      <button class="btn" id="btnHelp2">Aide</button>
+    </div>
+  </div>`);
+  $('btnRetry')?.addEventListener('click', ()=>{ hideOverlay(); trail=[]; evalResult=null; updateHeader(); });
+  $('btnHelp2')?.addEventListener('click', showHelp);
+}
+function showTideOver(){
+  paused=true;
+  show(`<div class="card" role="dialog" aria-label="Marée haute">
+    <div class="badge" style="color:#fecaca;border-color:#7f1d1d">〰️ marée haute</div>
+    <h2>Le sable s’efface</h2>
+    <p>La mer a recouvert l’anneau.<br><span style="font-size:11px;opacity:.8">${currentScores.length}/3 cercles tenus en ${mareeElapsed.toFixed(1)}s</span></p>
+    <div class="row">
+      <button class="btn primary" id="btnRetryTide">Recommencer la marée</button>
+      <button class="btn" id="btnJournalTide">Journal</button>
+    </div>
+  </div>`);
+  $('btnRetryTide')?.addEventListener('click', ()=>{ resetMareeState(); toast('Marée recommencée'); });
+  $('btnJournalTide')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+}
+function finishMaree(){
+  finishedMaree=true;
+  SAVE.marees[maree-1]=1;
+  const total = calcTotalDone()*3 - (3 - currentScores.length) + currentScores.length; // actually simpler: count marees done*3
+  // compute cercles total for score
+  const cerclesTotal = SAVE.marees.filter(v=>v===1).length*3;
+  // but we already pushed 3 scores, so maree done = 3, total = done*3
+  // Update bestScore as max cercles totals?
+  // We'll store bestScore as max cercles completed (0-15)
+  const newScore = SAVE.marees.filter(v=>v===1).length*3;
+  if(newScore > SAVE.bestScore) SAVE.bestScore=newScore;
+  saveSave(SAVE);
+  totalCercles=newScore;
+  if(caps.classement && atlas && typeof atlas.soumettreScore==='function'){
+    atlas.soumettreScore(newScore, `marée ${maree} — ${MAREES[maree-1].name}`).then(()=> toast('Score au classement ⭕')).catch(()=>{});
+  }
+  sfxGood();
+  for(let i=0;i<26;i++) bursts.push({x:W/2 + (Math.random()-0.5)*180, y: H*0.45 + (Math.random()-0.5)*90, vx:(Math.random()-0.5)*5, vy:(Math.random()-0.5)*5-0.7, life:1, r:1.8+Math.random()*1.6, col:'#fcd34d'});
+  const done=calcTotalDone();
+  const isAll = done===5;
+  setTimeout(()=>{
+    show(`<div class="card" role="dialog" aria-label="Marée tenue">
+      <div class="badge">✦ marée ${maree} tenue</div>
+      <h2 style="color:#fef3c7">${MAREES[maree-1].name} — tenue</h2>
+      <p>${isAll?'Cinq marées, quinze cercles — le sable se souvient.':'Trois cercles ont tenu face à l’eau.'}<br>Score <b style="color:#fcd34d">${newScore}/15 cercles</b> · ${tries} essais</p>
+      <div style="margin:8px auto 0;display:flex;gap:6px;justify-content:center">
+        ${MAREES.map((_,i)=> `<span style="width:28px;height:28px;border-radius:50%;background:${SAVE.marees[i]?'#a16207':'#292524'};color:${SAVE.marees[i]?'#fffbeb':'#fde68a'};border:1px solid #78350f;display:grid;place-items:center;font-size:11px;font-weight:800">${SAVE.marees[i]?'✓':i+1}</span>`).join('')}
+      </div>
+      <div class="row">
+        ${isAll ? `<button class="btn primary" id="btnRevoir">Journal</button><button class="btn" id="btnRejouer">Recommencer</button>` : `<button class="btn primary" id="btnNext">${MAREES[maree]? 'Marée suivante — '+MAREES[maree].name : 'Continuer'}</button><button class="btn" id="btnHerbWin">Journal</button>`}
+        ${caps.classement? `<button class="btn small" id="btnLB">Classement</button>`:''}
+        <button class="btn small ghost" id="btnShare">Partager</button>
+      </div>
+      ${isAll? `<p style="margin-top:10px;color:#fcd34d;font-weight:700">〰️ Cinq marées — les cercles restent quand l’eau se retire.</p>`:''}
+    </div>`);
+    $('btnNext')?.addEventListener('click', ()=>{ maree=Math.min(5, maree+1); resetMareeState(); updateHeader(); });
+    $('btnHerbWin')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+    $('btnRevoir')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+    $('btnRejouer')?.addEventListener('click', ()=>{ SAVE.marees=[0,0,0,0,0]; SAVE.bestScore=0; saveSave(SAVE); maree=1; resetMareeState(); hideOverlay(); totalCercles=0; updateHeader(); });
+    $('btnShare')?.addEventListener('click', async ()=>{
+      const txt=`Le Cercle de Sable — ${newScore}/15 cercles, ${tries} essais ⭕`;
+      try{ if(navigator.share) await navigator.share({title:document.title, text:txt, url:location.href}); else await navigator.clipboard.writeText(txt+' '+location.href); toast('Lien copié'); }catch{ toast(txt); }
+    });
+    $('btnLB')?.addEventListener('click', async ()=>{
+      if(!atlas || !caps.classement) return toast('Classement hors ligne');
+      try{ const lb=await atlas.classement(20); const lines=(lb?.entrees||lb?.entries||[]).map((e,i)=> `${i+1}. ${e.pseudo||e.name||'—'} — ${e.score} ${lb.unite||'cercles'}`).join('\n'); alert('Classement — '+(lb?.titre||'Cercles parfaits')+'\n'+(lines||'Pas encore de scores')); }catch{ toast('Classement indisponible'); }
+    });
+  }, 420);
+}
+
+function openHerbier(){
+  const grid=$('herbGrid'); grid.innerHTML='';
+  MAREES.forEach((m,i)=>{
+    const done=SAVE.marees[i]===1;
+    const isCurrent=i+1===maree;
+    const d=document.createElement('div'); d.className='tile'+(done?' done':'');
+    d.innerHTML=`
+      <div class="thumb">
+        <div style="font-size:26px">${done?'⭕':'○'}</div>
+        <span style="position:absolute;right:8px;top:8px;background:${done?'#a16207': isCurrent?'#f59e0b':'#1c1917'};color:${done||isCurrent?'#fffbeb':'#fde68a'};border:1px solid #78350f;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px">${done?'tenue': isCurrent ? 'en cours':'à faire'}</span>
+        <span style="position:absolute;left:8px;bottom:6px;background:#1c1917cc;border:1px solid #78350f;color:#fde68a;font-size:9px;font-weight:700;padding:1px 5px;border-radius:999px">⭕ ${m.radius}px · ${m.pass}/100</span>
+      </div>
+      <div class="tag">Marée ${i+1}</div>
+      <h4>${m.name}</h4>
+      <p>${m.desc}</p>
+      <button class="btn small" data-go="${i+1}" style="margin-top:8px">${done?'Rejouer': isCurrent?'Continuer':'Tenter'}</button>
+    `;
+    grid.appendChild(d);
+  });
+  grid.querySelectorAll('[data-go]').forEach(b=>{
+    b.addEventListener('click', ()=>{ maree=parseInt(b.getAttribute('data-go'),10); resetMareeState(); closeHerbier(); toast(`Marée ${maree} — ${MAREES[maree-1].name}`); });
+  });
+  $('herbier').classList.add('open'); $('herbier').setAttribute('aria-hidden','false'); paused=true;
+}
+function closeHerbier(){ $('herbier').classList.remove('open'); $('herbier').setAttribute('aria-hidden','true'); paused=false; lastT=performance.now(); }
+function toggleHerbier(){ if($('herbier').classList.contains('open')) closeHerbier(); else openHerbier(); }
+
+// Controls
+$('btnHerbier').addEventListener('click', toggleHerbier);
+$('btnHelp').addEventListener('click', showHelp);
+$('btnCloseHerbier').addEventListener('click', closeHerbier);
+$('herbier').addEventListener('click', e=>{ if(e.target===$('herbier')) closeHerbier(); });
+$('btnMute').addEventListener('click', toggleMute);
+function toggleMute(){ muted=!muted; $('btnMute').textContent=muted?'🔇':'🔊'; try{ localStorage.setItem('sand-mute', muted?'1':'0'); }catch{} if(!muted) ensureAC(); toast(muted?'Son coupé':'Son activé'); }
+$('btnReset').addEventListener('click', ()=>{ resetMareeState(); toast('Marée recommencée'); });
+$('btnExport').addEventListener('click', async ()=>{ const s=JSON.stringify(SAVE,null,2); try{ await navigator.clipboard.writeText(s); toast('Sauvegarde copiée'); }catch{ prompt('Sauvegarde:', s); } });
+$('btnClear').addEventListener('click', ()=>{ if(!confirm('Effacer progression ?')) return; SAVE=defaultSave(); saveSave(SAVE); maree=1; totalCercles=0; tries=0; resetMareeState(); updateHeader(); closeHerbier(); toast('Progression effacée'); });
+
+// Resize
+function resize(){ DPR=Math.min(2, window.devicePixelRatio||1); c.width=900*DPR; c.height=600*DPR; c.style.width='100%'; c.style.height='100%'; }
+window.addEventListener('resize', resize); resize();
+
+// Main loop
+function loop(ts){
+  if(!lastT) lastT=ts;
+  const dt=Math.min(0.033, (ts-lastT)/1000); lastT=ts;
+  update(dt); draw(); requestAnimationFrame(loop);
+}
+(function init(){
+  const done=calcTotalDone();
+  // choose maree to resume: first incomplete
+  let firstIncomplete = SAVE.marees.findIndex(v=>v===0);
+  if(firstIncomplete===-1) firstIncomplete=4; else maree=firstIncomplete+1;
+  if(done===0) maree=1; else maree=Math.max(1, firstIncomplete+1);
+  // overrides via URL
+  try{ const u=new URL(location.href); const q=u.searchParams.get('maree'); if(q){ const n=parseInt(q,10); if(n>=1&&n<=5){ maree=n; } } if(u.searchParams.get('journal')==='1') setTimeout(openHerbier,300); }catch{}
+  resetMareeState();
+  updateHeader();
+  c.tabIndex=0; requestAnimationFrame(loop);
+  setInterval(()=>{ saveSave(SAVE); }, 2200);
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden'){ saveSave(SAVE); } });
+  setTimeout(()=>{ if(readAtlas()){ try{ const d=atlas.charger(); if(d && Array.isArray(d.marees) && d.marees.join(',')!== SAVE.marees.join(',')){ SAVE={...SAVE,...d}; totalCercles=SAVE.bestScore||0; tries=SAVE.tries||0; updateHeader(); toast('Progression du compte chargée ⭕'); } }catch{} } }, 900);
+})();
+try{ if(caps.progression) saveInfo.textContent='progression · compte Atlas'; }catch{}
+window.__sand={ get SAVE(){return SAVE}, MAREES, evaluate };
+})();
+</script>
+</body>
+</html>
